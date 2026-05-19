@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site, hours } from '../data/site';
+
+const mapsQuery = encodeURIComponent(site.address);
+---
+
+<Layout title="Контакти" description="Адрес, работно време и резервации — The Beauty Space, Благоевград.">
+  <PageHeader
+    eyebrow="Свържете се с нас"
+    title="Контакти"
+    subtitle="Очакваме ви на ул. Иван Михайлов 43Б. Запазете час онлайн или ни потърсете."
+  />
+
+  <section class="max-w-5xl mx-auto px-6 pb-12 grid gap-12 md:grid-cols-2">
+    <div>
+      <h2 class="text-2xl text-cocoa">The Beauty Space</h2>
+      <div class="mt-5 space-y-4 text-mauve text-sm">
+        <p>
+          <span class="block text-xs uppercase tracking-[0.2em] text-clay mb-1">Адрес</span>
+          {site.address}
+        </p>
+        <p>
+          <span class="block text-xs uppercase tracking-[0.2em] text-clay mb-1">Телефон</span>
+          {site.phone}
+        </p>
+        <p>
+          <span class="block text-xs uppercase tracking-[0.2em] text-clay mb-1">Instagram</span>
+          <a href={site.instagram} target="_blank" rel="noopener" class="hover:text-cocoa">
+            @thebeautyspacebg
+          </a>
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-clay mb-3">Работно време</p>
+        {hours.map((h) => (
+          <div class="flex justify-between border-b border-sand pb-2 text-sm mb-2">
+            <span class="text-cocoa">{h.day}</span>
+            <span class="text-mauve">{h.time}</span>
+          </div>
+        ))}
+      </div>
+
+      <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn-dark mt-8">
+        Запази час онлайн
+      </a>
+    </div>
+
+    <div>
+      <iframe
+        class="w-full h-full min-h-[360px] border border-sand grayscale"
+        loading="lazy"
+        src={`https://maps.google.com/maps?q=${mapsQuery}&output=embed`}
+        title="Карта — The Beauty Space"
+      ></iframe>
+    </div>
+  </section>
+</Layout>

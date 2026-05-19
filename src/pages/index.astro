@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, services, hours } from '../data/site';
+---
+
+<Layout>
+  <section class="relative max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+    <div class="absolute top-10 right-0 w-72 h-72 rounded-full bg-sand/60 blur-3xl -z-10"></div>
+
+    <div class="max-w-2xl">
+      <p class="eyebrow animate-fade-up">Благоевград · Красота и грижа</p>
+      <h1 class="mt-5 text-6xl md:text-7xl leading-[1.05] text-cocoa animate-fade-up"
+          style="animation-delay:0.1s">
+        Време за теб,<br />
+        <span class="italic text-clay">обгрижено</span> от професионалисти
+      </h1>
+      <p class="mt-7 text-lg text-mauve max-w-md animate-fade-up" style="animation-delay:0.2s">
+        {site.description}
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4 animate-fade-up" style="animation-delay:0.3s">
+        <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn-dark">
+          Запази час
+        </a>
+        <a href="/services" class="btn-outline">Виж услугите</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-sand/40 py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-14">
+        <p class="eyebrow">Какво предлагаме</p>
+        <h2 class="mt-3 text-4xl md:text-5xl text-cocoa">Нашите услуги</h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {services.map((s) => (
+          <div class="bg-cream p-8 border border-sand">
+            <h3 class="text-2xl text-cocoa">{s.category}</h3>
+            <p class="mt-1 text-sm text-clay">с {s.specialist}</p>
+            <ul class="mt-5 space-y-2 text-sm text-mauve">
+              {s.items.slice(0, 3).map((item) => (
+                <li class="flex justify-between gap-4 border-b border-sand pb-2">
+                  <span>{item.name}</span>
+                  <span class="text-cocoa whitespace-nowrap">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="/services" class="btn-outline">Всички услуги и цени</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 py-24 grid gap-12 md:grid-cols-2 items-center">
+    <div>
+      <p class="eyebrow">Заповядайте</p>
+      <h2 class="mt-3 text-4xl text-cocoa">Открийте ни в Благоевград</h2>
+      <p class="mt-4 text-mauve">{site.address}</p>
+      <div class="mt-8 space-y-2.5">
+        {hours.map((h) => (
+          <div class="flex justify-between border-b border-sand pb-2 text-sm">
+            <span class="text-cocoa">{h.day}</span>
+            <span class="text-mauve">{h.time}</span>
+          </div>
+        ))}
+      </div>
+      <a href="/contact" class="btn-dark mt-8">Контакти и карта</a>
+    </div>
+    <div class="aspect-square bg-sand/60 flex items-center justify-center text-mauve text-sm">
+      снимка на студиото
+    </div>
+  </section>
+</Layout>

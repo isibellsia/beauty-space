@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
+const pageDesc = description ?? site.description;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="bg_BG" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BeautySalon',
+      name: site.name,
+      description: site.description,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'ул. Иван Михайлов 43Б',
+        addressLocality: 'Благоевград',
+        postalCode: '2700',
+        addressCountry: 'BG',
+      },
+      telephone: site.phone,
+    })} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-sm border-b border-sand">
+      <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="/" class="font-display text-2xl tracking-wide text-cocoa">
+          The Beauty Space
+        </a>
+
+<ul class="hidden md:flex items-center gap-9 text-sm tracking-wide">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  'transition-colors hover:text-clay',
+                  currentPath === item.href ? 'text-clay' : 'text-cocoa',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn-dark hidden sm:inline-block">
+          Запази час
+        </a>
+
+        <details class="md:hidden relative">
+          <summary class="list-none cursor-pointer p-2 text-cocoa">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+            </svg>
+          </summary>
+          <ul class="absolute right-0 mt-2 w-52 bg-cream border border-sand shadow-lg p-2">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} class="block px-4 py-2.5 text-cocoa hover:bg-sand">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={site.bookingUrl} target="_blank" rel="noopener"
+                 class="block px-4 py-2.5 text-clay font-medium">
+                Запази час →
+              </a>
+            </li>
+          </ul>
+        </details>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="bg-cocoa text-cream/80 mt-24">
+      <div class="max-w-6xl mx-auto px-6 py-16 grid gap-10 md:grid-cols-3">
+        <div>
+          <p class="font-display text-2xl text-cream">The Beauty Space</p>
+          <p class="mt-2 text-sm italic text-cream/60">{site.tagline}</p>
+        </div>
+        <div class="text-sm space-y-1.5">
+          <p class="text-cream uppercase tracking-[0.2em] text-xs mb-3">Контакти</p>
+          <p>{site.address}</p>
+          <p>{site.phone}</p>
+          <a href={site.instagram} target="_blank" rel="noopener" class="hover:text-clay">
+            Instagram
+          </a>
+        </div>
+        <div class="text-sm">
+          <p class="text-cream uppercase tracking-[0.2em] text-xs mb-3">Резервации</p>
+          <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn-outline border-cream/40 text-cream">
+            Запази час онлайн
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-cream/10 py-6 text-center text-xs text-cream/40">
+        © {new Date().getFullYear()} The Beauty Space · Благоевград
+      </div>
+    </footer>
+  </body>
+</html>
